@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal Agro Agency</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #fbc02d;
+            --dark-green: #1b5e20;
+            --light-bg: #f1f8e9;
+            --text-color: #333;
+            --white: #ffffff;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(27, 94, 32, 0.8), rgba(46, 125, 50, 0.8)), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--secondary-color);
+            color: var(--dark-green);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: #f9a825;
+            transform: translateY(-2px);
+        }
+        
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white;
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--dark-green);
+            margin: 1rem 0;
+            font-size: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--white);
+            padding: 80px 20px;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-details a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">VISHAL AGRO AGENCY</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Empowering Modern Farming</h1>
+        <p>Premium quality seeds, organic fertilizers, and advanced agricultural equipment to maximize your crop yield.</p>
+        <a href="#products" class="btn">Explore Our Products</a>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <h2 class="section-title">Our Solutions</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>High-Yield Seeds</h3>
+                <p>Top-quality cotton, soybean, and wheat seeds engineered for local soil and climate conditions to ensure maximum productivity.</p>
+            </div>
+            <div class="card">
+                <h3>Fertilizers & Nutrition</h3>
+                <p>A complete range of organic and chemical fertilizers, micronutrients, and soil conditioners for healthy crop growth.</p>
+            </div>
+            <div class="card">
+                <h3>Crop Protection</h3>
+                <p>Effective and environmentally responsible pesticides, insecticides, and herbicides to keep your farm safe from pests and disease.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-details">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.8rem;">Visit Our Store</h3>
+                
+                <p><strong>📍 Address:</strong><br> 
+                 Kali Daulat Khan, Main Market</p>
+                
+                <!-- Clickable Phone Number -->
+                <p><strong>📞 Mobile:</strong><br> 
+                <a href="tel:+917038703322">+91 70387 03322</a></p>
+                
+                <!-- Clickable Email -->
+                <p><strong>✉️ Email:</strong><br> 
+                <a href="mailto:info@vishalagro.com">info@vishalagro.com</a></p>
+                
+                <p style="margin-top: 1.5rem;"><strong>⏰ Working Hours:</strong><br>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                
+                <!-- Direct WhatsApp Link -->
+                <a href="https://wa.me/917038703322?text=Hello%20Vishal%20Agro%20Agency,%20I%20have%20an%20inquiry." target="_blank" class="btn btn-whatsapp">
+                    💬 Message us on WhatsApp
+                </a>
+            </div>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Inquiry sent successfully! We will contact you soon.');">
+                <h3 style="color: var(--dark-green); margin-bottom: 1rem;">Send an Inquiry</h3>
+                <input type="text" placeholder="Your Name" required>
+                <input type="tel" placeholder="Your Mobile Number" required>
+                <textarea placeholder="What products are you looking for?" required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Vishal Agro Agency. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
